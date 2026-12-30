@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jogja Turbo - Kejar-Kejaran Polisi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0a14;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 80% 85%, rgba(225, 29, 72, 0.16) 0%, transparent 42%);
+            font-family: 'Inter', sans-serif;
+            color: #fef3c7;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            
+             /* Ganti 'gambar-kamu.jpg' dengan URL atau nama file gambarmu */
+            background-image: url('https://uploads.onecompiler.io/44tmds4ee/1798643689402/Gemini_Generated_Image_1d6aa4c7e40b5ec4.jpeg');
+               /* Mengatur agar gambar memenuhi seluruh layar */
+            background-size: cover;
+            
+            /* Mengatur agar gambar berada di tengah-tengah */
+            background-position: center; 
+            
+            /* Mengatur agar gambar tidak mengulang (no-repeat) */
+            background-repeat: no-repeat; 
+            
+            /* Mengatur agar background tetap diam saat halaman di-scroll */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        .font-jogja {
+            font-family: 'Cinzel', serif;
+        }
+
+        .glow-gold {
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.75), 0 0 24px rgba(234, 88, 12, 0.45);
+        }
+
+        .jogja-box {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.18), inset 0 0 16px rgba(234, 88, 12, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-jogja {
+            background: linear-gradient(135deg, #d97706 0%, #ea580c 55%, #9f1239 100%);
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-jogja:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.7);
+            filter: brightness(1.08);
+        }
+
+        .btn-jogja:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .touch-btn {
+            background: rgba(24, 16, 28, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+            transition: background 0.1s ease, transform 0.1s ease;
+        }
+
+        .touch-btn:active, .touch-btn.active {
+            background: rgba(245, 158, 11, 0.35);
+            border-color: #fbbf24;
+            transform: scale(0.93);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 0.75rem;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; }
+        }
+
+        .nitro-badge {
+            animation: pulseGlow 0.5s infinite;
+        }
+
+        @keyframes sirenFlash {
+            0%, 100% { border-color: rgba(239, 68, 68, 0.9); box-shadow: 0 0 16px rgba(239, 68, 68, 0.55); }
+            50% { border-color: rgba(59, 130, 246, 0.95); box-shadow: 0 0 16px rgba(59, 130, 246, 0.65); }
+        }
+
+        .siren-alert {
+            animation: sirenFlash 0.42s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            20% { transform: translate(-4px, -2px) rotate(-1deg); }
+            40% { transform: translate(4px, 2px) rotate(1deg); }
+            60% { transform: translate(-3px, 2px) rotate(0deg); }
+            80% { transform: translate(3px, -2px) rotate(1deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        .shake-anim {
+            animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+        }
+    </style>
+</head>
+<body class="p-2 sm:p-4">
+
+    <div id="gameWrapper" class="relative w-full max-w-lg h-full max-h-[92vh] flex flex-col gap-2">
+
+        <!-- Top HUD Bar -->
+        <div class="jogja-box bg-[#160f1d]/90 backdrop-blur-md rounded-xl px-3 py-2 flex items-center justify-between gap-2 z-20">
+            <div class="flex flex-col">
+                <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Skor</span>
+                <span id="scoreEl" class="font-jogja text-lg sm:text-xl font-bold text-white leading-tight">0</span>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <span class="text-[10px] uppercase tracking-widest text-rose-400 font-semibold">Wanted</span>
+                <span id="wantedEl" class="text-sm sm:text-base leading-tight tracking-tighter" title="Level Kejaran Polisi">🚨</span>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <span class="text-[10px] uppercase tracking-widest text-orange-400 font-semibold">Kec. / Lv</span>
+                <div class="flex items-baseline gap-1 leading-tight">
+                    <span id="speedEl" class="font-jogja text-sm sm:text-base font-bold text-amber-200">0</span>
+                    <span class="text-[10px] text-amber-200/70">km/j</span>
+                    <span id="levelBadge" class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">L1</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div id="livesEl" class="flex items-center gap-0.5 text-sm sm:text-base" title="Nyawa">
+                    <span>❤️</span><span>❤️</span><span>❤️</span>
+                </div>
+                <button id="muteBtn" type="button" class="p-1.5 rounded-lg bg-stone-900/90 border border-amber-500/30 hover:border-amber-400 text-amber-300 transition" title="Suara">
+                    <svg id="soundOnIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="soundOffIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div id="canvasContainer" class="relative flex-1 w-full jogja-box rounded-xl overflow-hidden bg-[#130d19]">
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Police Pursuit Banner -->
+            <div id="policeHud" class="hidden absolute top-3 left-3 z-10 pointer-events-none">
+                <span class="siren-alert font-jogja text-[10px] font-black tracking-wider text-white bg-[#1a0d16]/90 px-2.5 py-1 rounded-full border-2">
+                    🚨 POLISI MENGEJAR
+                </span>
+            </div>
+
+            <!-- Active Nitro Bar Overlay -->
+            <div id="nitroHud" class="hidden absolute top-3 right-3 z-10 flex flex-col items-end gap-1 pointer-events-none">
+                <span class="nitro-badge font-jogja text-[10px] font-black tracking-widest text-amber-200 bg-[#1c1118]/85 px-2.5 py-0.5 rounded-full border border-amber-400/70">
+                    ⚡ NITRO
+                </span>
+                <div class="w-28 h-1.5 bg-stone-900 rounded-full overflow-hidden border border-amber-500/40">
+                    <div id="nitroBar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 w-full transition-all duration-75"></div>
+                </div>
+            </div>
+
+            <div id="toastEl" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-10 font-jogja text-xs font-bold px-3 py-1 rounded-full bg-[#1c1118]/90 border border-amber-400/70 text-amber-300 pointer-events-none whitespace-nowrap">
+            </div>
+
+            <!-- Start Screen -->
+            <div id="startScreen" class="absolute inset-0 bg-[#120b16]/85 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center">
+                <div class="mb-2 px-3 py-1 rounded-full border border-rose-400/50 bg-rose-500/15 text-rose-200 text-xs font-semibold tracking-widest uppercase">
+                    TONDAY GAMES
+                </div>
+                <h1 class="font-jogja text-4xl sm:text-5xl font-black text-amber-300 glow-gold tracking-tight mb-1">
+                    TMS <span class="text-orange-400"></span>
+                </h1>
+                <p class="text-amber-100/85 text-sm sm:text-base max-w-xs mb-6">
+                    TIDAK MEMBAWA SIM
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-7 text-left text-xs bg-[#1e1324]/90 p-3.5 rounded-xl border border-amber-500/30">
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-amber-400 text-stone-950 font-bold flex items-center justify-center text-[11px]">۞</span>
+                        <span class="text-amber-100">Koin: +50 Skor</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-rose-500 text-white font-bold flex items-center justify-center text-[11px]">🚨</span>
+                        <span class="text-amber-100">Polisi: Hindari/Tabrak</span>
+                    </div>
+                    <div class="flex items-center gap-2 col-span-2 pt-1 border-t border-amber-500/20 text-amber-200/80 justify-center">
+                        <span>⌨️ Panah / WASD</span>
+                        <span class="text-amber-500/50">•</span>
+                        <span>📱 Tombol Sentuh</span>
+                    </div>
+                </div>
+
+                <button id="startBtn" type="button" class="btn-jogja font-jogja font-bold text-lg text-white px-10 py-3.5 rounded-xl tracking-wider cursor-pointer">
+                    TANCAP GAS
+                </button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="hidden absolute inset-0 bg-[#120b16]/90 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center">
+                <h2 class="font-jogja text-3xl sm:text-4xl font-black text-rose-400 mb-1">
+                    TERTANGKAP!
+                </h2>
+                <p id="newRecordBadge" class="hidden mb-3 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-bold tracking-wider">
+                    🏆 REKOR BARU!
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 w-full max-w-xs my-4 bg-[#1e1324]/95 p-4 rounded-xl border border-amber-500/35">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] text-amber-200/70 uppercase tracking-wider">Skor Akhir</span>
+                        <span id="finalScoreEl" class="font-jogja text-2xl font-bold text-amber-300">0</span>
+                    </div>
+                    <div class="flex flex-col border-l border-amber-500/20">
+                        <span class="text-[11px] text-amber-200/70 uppercase tracking-wider">Skor Tertinggi</span>
+                        <span id="finalHighScoreEl" class="font-jogja text-2xl font-bold text-orange-400">0</span>
+                    </div>
+                    <div class="flex flex-col pt-2 border-t border-amber-500/20">
+                        <span class="text-[11px] text-amber-200/70 uppercase tracking-wider">Polisi Dikecoh</span>
+                        <span id="finalEvadedEl" class="font-jogja text-lg font-bold text-white">0</span>
+                    </div>
+                    <div class="flex flex-col pt-2 border-t border-amber-500/20 border-l">
+                        <span class="text-[11px] text-amber-200/70 uppercase tracking-wider">Level Tercapai</span>
+                        <span id="finalLevelEl" class="font-jogja text-lg font-bold text-rose-300">1</span>
+                    </div>
+                </div>
+
+                <button id="restartBtn" type="button" class="btn-jogja font-jogja font-bold text-base text-white px-9 py-3 rounded-xl tracking-wider cursor-pointer mt-2">
+                    COBA KABUR LAGI
+                </button>
+            </div>
+        </div>
+
+        <!-- Touch Controls -->
+        <div class="flex items-center justify-between gap-2 px-1 pb-1 sm:hidden z-20">
+            <div class="flex gap-2">
+                <button id="btnLeft" type="button" class="touch-btn w-16 h-14 rounded-xl flex items-center justify-center text-amber-300 text-2xl font-bold" aria-label="Kiri">◀</button>
+                <button id="btnRight" type="button" class="touch-btn w-16 h-14 rounded-xl flex items-center justify-center text-amber-300 text-2xl font-bold" aria-label="Kanan">▶</button>
+            </div>
+            <div class="flex gap-2">
+                <button id="btnDown" type="button" class="touch-btn w-16 h-14 rounded-xl flex items-center justify-center text-rose-300 text-xl font-bold" aria-label="Rem">▼</button>
+                <button id="btnUp" type="button" class="touch-btn w-16 h-14 rounded-xl flex items-center justify-center text-amber-300 text-xl font-bold" aria-label="Gas">▲</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasContainer = document.getElementById('canvasContainer');
+        const gameWrapper = document.getElementById('gameWrapper');
+
+        const scoreEl = document.getElementById('scoreEl');
+        const wantedEl = document.getElementById('wantedEl');
+        const speedEl = document.getElementById('speedEl');
+        const levelBadge = document.getElementById('levelBadge');
+        const livesEl = document.getElementById('livesEl');
+
+        const startScreen = document.getElementById('startScreen');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        const finalScoreEl = document.getElementById('finalScoreEl');
+        const finalHighScoreEl = document.getElementById('finalHighScoreEl');
+        const finalEvadedEl = document.getElementById('finalEvadedEl');
+        const finalLevelEl = document.getElementById('finalLevelEl');
+        const newRecordBadge = document.getElementById('newRecordBadge');
+
+        const policeHud = document.getElementById('policeHud');
+        const nitroHud = document.getElementById('nitroHud');
+        const nitroBar = document.getElementById('nitroBar');
+        const toastEl = document.getElementById('toastEl');
+
+        const muteBtn = document.getElementById('muteBtn');
+        const soundOnIcon = document.getElementById('soundOnIcon');
+        const soundOffIcon = document.getElementById('soundOffIcon');
+
+        const HIGH_SCORE_KEY = 'jogja_turbo_police_highscore_id';
+        const LANE_COUNT = 4;
+
+        const Sound = {
+            ctx: null,
+            muted: false,
+            sirenPhase: 0,
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                } catch (e) {}
+            },
+            toggleMute() {
+                this.muted = !this.muted;
+                soundOnIcon.classList.toggle('hidden', this.muted);
+                soundOffIcon.classList.toggle('hidden', !this.muted);
+            },
+            playTone(freq, type, duration, vol = 0.12, endFreq = null) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (e) {}
+            },
+            coin() {
+                this.playTone(987, 'sine', 0.08, 0.12, 1480);
+                setTimeout(() => this.playTone(1480, 'triangle', 0.12, 0.1, 1975), 60);
+            },
+            nitro() {
+                this.playTone(260, 'sawtooth', 0.35, 0.1, 920);
+                setTimeout(() => this.playTone(520, 'sine', 0.25, 0.1, 1200), 100);
+            },
+            crash() {
+                this.playTone(135, 'sawtooth', 0.28, 0.22, 35);
+                this.playTone(85, 'square', 0.22, 0.18, 25);
+            },
+            sirenBlip() {
+                this.sirenPhase = (this.sirenPhase + 1) % 2;
+                this.playTone(this.sirenPhase === 0 ? 740 : 560, 'sine', 0.14, 0.045);
+            },
+            levelUp() {
+                this.playTone(587, 'triangle', 0.12, 0.12);
+                setTimeout(() => this.playTone(740, 'triangle', 0.12, 0.12), 100);
+                setTimeout(() => this.playTone(880, 'triangle', 0.2, 0.14), 200);
+            }
+        };
+
+        muteBtn.addEventListener('click', () => {
+            Sound.init();
+            Sound.toggleMute();
+        });
+
+        let cw = 400, ch = 640, roadX = 48, roadW = 304, laneW = 76;
+        let gameState = 'START';
+        let animationId = null;
+        let lastTime = 0;
+
+        let score = 0, highScore = 0, policeEvaded = 0, level = 1, wantedLevel = 1, lives = 3;
+        let baseSpeed = 300, currentSpeed = 300, roadScroll = 0;
+
+        let nitroTimer = 0;
+        const NITRO_DURATION = 4.5;
+        let invulnTimer = 0, toastTimer = 0;
+        let spawnEnemyTimer = 0, spawnItemTimer = 0, spawnPoliceTimer = 0, sirenTimer = 0;
+
+        const keys = { left: false, right: false, up: false, down: false };
+        const player = { x: 0, y: 0, w: 36, h: 64, speedX: 295, speedY: 255, tilt: 0 };
+
+        let enemies = [], policeCars = [], items = [], particles = [], sceneries = [], speedLines = [];
+
+        try {
+            const saved = localStorage.getItem(HIGH_SCORE_KEY);
+            if (saved) highScore = parseInt(saved, 10) || 0;
+        } catch (e) {}
+
+        function resizeCanvas() {
+            const rect = canvasContainer.getBoundingClientRect();
+            cw = Math.max(280, Math.floor(rect.width));
+            ch = Math.max(360, Math.floor(rect.height));
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = cw * dpr;
+            canvas.height = ch * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const sideMargin = Math.max(36, Math.floor(cw * 0.12));
+            roadX = sideMargin;
+            roadW = cw - sideMargin * 2;
+            laneW = roadW / LANE_COUNT;
+
+            player.w = Math.min(40, Math.max(28, Math.floor(laneW * 0.56)));
+            player.h = Math.floor(player.w * 1.72);
+
+            if (gameState !== 'PLAYING') {
+                player.x = roadX + laneW * 2 + (laneW - player.w) / 2;
+                player.y = ch - player.h - 48;
+            } else {
+                player.x = Math.max(roadX + 4, Math.min(roadX + roadW - player.w - 4, player.x));
+                player.y = Math.max(34, Math.min(ch - player.h - 24, player.y));
+            }
+        }
+
+        function initScenery() {
+            sceneries = [];
+            const count = 12;
+            for (let i = 0; i < count; i++) {
+                const y = (ch / count) * i;
+                sceneries.push({ side: 'left', y, type: i % 2 === 0 ? 'lamp' : 'tree', size: 10 + Math.random() * 5 });
+                sceneries.push({ side: 'right', y, type: (i + 1) % 2 === 0 ? 'lamp' : 'tree', size: 10 + Math.random() * 5 });
+            }
+            speedLines = Array.from({ length: 14 }, () => ({
+                x: Math.random() * cw,
+                y: Math.random() * ch,
+                len: 18 + Math.random() * 35,
+                speedMult: 1.4 + Math.random() * 1.1
+            }));
+        }
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.remove('hidden');
+            toastTimer = 1.5;
+        }
+
+        function updateHUD() {
+            scoreEl.textContent = Math.floor(score).toLocaleString('id-ID');
+            wantedEl.textContent = '🚨'.repeat(Math.min(5, Math.max(1, wantedLevel)));
+            speedEl.textContent = Math.round(currentSpeed * 0.35);
+            levelBadge.textContent = `L${level}`;
+            livesEl.innerHTML = '❤️'.repeat(Math.max(0, lives)) || '💀';
+            policeHud.classList.toggle('hidden', gameState !== 'PLAYING' || policeCars.length === 0);
+        }
+
+        function startGame() {
+            Sound.init();
+            gameState = 'PLAYING';
+            score = 0;
+            policeEvaded = 0;
+            level = 1;
+            wantedLevel = 1;
+            lives = 3;
+            baseSpeed = 310;
+            currentSpeed = baseSpeed;
+            nitroTimer = 0;
+            invulnTimer = 1.0;
+            spawnEnemyTimer = 0.65;
+            spawnItemTimer = 1.25;
+            spawnPoliceTimer = 1.8;
+            sirenTimer = 0.6;
+
+            enemies = [];
+            policeCars = [];
+            items = [];
+            particles = [];
+
+            resizeCanvas();
+            player.x = roadX + laneW * 1.5 - player.w / 2;
+            player.y = ch - player.h - 48;
+            player.tilt = 0;
+
+            spawnPoliceCar(true);
+            updateHUD();
+            startScreen.classList.add('hidden');
+            gameOverScreen.classList.add('hidden');
+            nitroHud.classList.add('hidden');
+            lastTime = performance.now();
+        }
+
+        function endGame() {
+            gameState = 'GAMEOVER';
+            const intScore = Math.floor(score);
+            let isNewRecord = false;
+            if (intScore > highScore) {
+                highScore = intScore;
+                isNewRecord = true;
+                try { localStorage.setItem(HIGH_SCORE_KEY, String(highScore)); } catch (e) {}
+            }
+
+            finalScoreEl.textContent = intScore.toLocaleString('id-ID');
+            finalHighScoreEl.textContent = highScore.toLocaleString('id-ID');
+            finalEvadedEl.textContent = policeEvaded;
+            finalLevelEl.textContent = level;
+            newRecordBadge.classList.toggle('hidden', !isNewRecord);
+
+            gameOverScreen.classList.remove('hidden');
+            nitroHud.classList.add('hidden');
+            policeHud.classList.add('hidden');
+            updateHUD();
+        }
+
+        startBtn.addEventListener('click', startGame);
+        restartBtn.addEventListener('click', startGame);
+
+        function handleKey(e, isDown) {
+            const k = e.key.toLowerCase();
+            if (k === 'arrowleft' || k === 'a') { keys.left = isDown; e.preventDefault(); }
+            if (k === 'arrowright' || k === 'd') { keys.right = isDown; e.preventDefault(); }
+            if (k === 'arrowup' || k === 'w') { keys.up = isDown; e.preventDefault(); }
+            if (k === 'arrowdown' || k === 's') { keys.down = isDown; e.preventDefault(); }
+            if (isDown && k === 'enter' && gameState !== 'PLAYING') startGame();
+        }
+
+        window.addEventListener('keydown', (e) => handleKey(e, true), { passive: false });
+        window.addEventListener('keyup', (e) => handleKey(e, false), { passive: false });
+
+        function bindTouchButton(id, keyName) {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            const start = (e) => { e.preventDefault(); Sound.init(); keys[keyName] = true; btn.classList.add('active'); };
+            const end = (e) => { e.preventDefault(); keys[keyName] = false; btn.classList.remove('active'); };
+            btn.addEventListener('touchstart', start, { passive: false });
+            btn.addEventListener('touchend', end, { passive: false });
+            btn.addEventListener('touchcancel', end, { passive: false });
+            btn.addEventListener('mousedown', start);
+            btn.addEventListener('mouseup', end);
+            btn.addEventListener('mouseleave', end);
+        }
+
+        ['Left', 'Right', 'Up', 'Down'].forEach(dir => bindTouchButton(`btn${dir}`, dir.toLowerCase()));
+
+        const NPC_TYPES = [
+            { name: 'becak',  color: '#be123c', accent: '#fde047', wRatio: 0.50, hMult: 1.45, speedFactor: 0.22 },
+            { name: 'andong', color: '#7c2d12', accent: '#fbbf24', wRatio: 0.60, hMult: 1.85, speedFactor: 0.18 },
+            { name: 'taxi',   color: '#eab308', accent: '#1c1917', wRatio: 0.56, hMult: 1.70, speedFactor: 0.48 },
+            { name: 'bus',    color: '#b45309', accent: '#fef3c7', wRatio: 0.66, hMult: 2.15, speedFactor: 0.32 }
+        ];
+
+        function spawnEnemy() {
+            const lane = Math.floor(Math.random() * LANE_COUNT);
+            const type = NPC_TYPES[Math.floor(Math.random() * NPC_TYPES.length)];
+            const w = Math.min(44, Math.max(28, Math.floor(laneW * type.wRatio)));
+            const h = Math.floor(w * type.hMult);
+            const x = roadX + lane * laneW + (laneW - w) / 2;
+            const y = -h - 30;
+
+            for (const other of enemies) {
+                if (Math.abs(other.x - x) < 12 && other.y < h + 70) return;
+            }
+            enemies.push({ x, y, w, h, ...type, ownSpeed: type.speedFactor * (baseSpeed * 0.72 + Math.random() * 40) });
+        }
+
+        function spawnPoliceCar(fromBottom = true) {
+            const maxPolice = Math.min(3, 1 + Math.floor(wantedLevel / 2));
+            if (policeCars.length >= maxPolice) return;
+
+            const w = Math.min(42, Math.max(28, Math.floor(laneW * 0.58)));
+            const h = Math.floor(w * 1.74);
+            const lane = Math.floor(Math.random() * LANE_COUNT);
+            const x = roadX + lane * laneW + (laneW - w) / 2;
+            const y = fromBottom ? ch + h + 20 : -h - 30;
+
+            policeCars.push({
+                x, y, w, h,
+                fromBottom,
+                strobe: Math.random() * 10,
+                steerTimer: 0.5 + Math.random() * 0.6,
+                targetX: x
+            });
+        }
+
+        function spawnItem() {
+            const lane = Math.floor(Math.random() * LANE_COUNT);
+            const isNitro = Math.random() < 0.30;
+            const size = isNitro ? 26 : 22;
+            items.push({
+                x: roadX + lane * laneW + laneW / 2,
+                y: -size - 20,
+                size,
+                type: isNitro ? 'nitro' : 'coin',
+                pulse: Math.random() * Math.PI * 2
+            });
+        }
+
+        function spawnParticles(x, y, color, count = 14, speed = 150) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const spd = 40 + Math.random() * speed;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * spd,
+                    vy: Math.sin(angle) * spd,
+                    life: 0.35 + Math.random() * 0.35,
+                    maxLife: 0.7,
+                    color,
+                    size: 2.5 + Math.random() * 3.5
+                });
+            }
+        }
+
+        function updateScenery(dt, spd) {
+            for (const s of sceneries) {
+                s.y += spd * dt;
+                if (s.y > ch + 30) s.y = -30;
+            }
+            for (const l of speedLines) {
+                l.y += spd * l.speedMult * dt;
+                if (l.y > ch) {
+                    l.y = -l.len;
+                    l.x = Math.random() * cw;
+                }
+            }
+        }
+
+        function rectsOverlap(a, b) {
+            return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+        }
+
+        function update(dt) {
+            if (toastTimer > 0) {
+                toastTimer -= dt;
+                if (toastTimer <= 0) toastEl.classList.add('hidden');
+            }
+
+            if (gameState !== 'PLAYING') {
+                roadScroll = (roadScroll + 150 * dt) % 60;
+                updateScenery(dt, 150);
+                return;
+            }
+
+            const newLevel = Math.min(12, Math.floor(score / 350) + 1);
+            if (newLevel > level) {
+                level = newLevel;
+                wantedLevel = Math.min(5, Math.floor((level + 1) / 2));
+                Sound.levelUp();
+                showToast(`LEVEL ${level}! WANTED ${wantedLevel} 🚨`);
+            }
+
+            baseSpeed = 305 + (level - 1) * 38;
+            let speedMod = keys.up ? 1.28 : keys.down ? 0.65 : 1.0;
+
+            if (nitroTimer > 0) {
+                nitroTimer -= dt;
+                speedMod = 1.65;
+                nitroHud.classList.remove('hidden');
+                nitroBar.style.width = `${Math.max(0, (nitroTimer / NITRO_DURATION) * 100)}%`;
+            } else {
+                nitroHud.classList.add('hidden');
+            }
+
+            if (invulnTimer > 0) invulnTimer -= dt;
+
+            currentSpeed += (baseSpeed * speedMod - currentSpeed) * Math.min(1, dt * 6);
+            roadScroll = (roadScroll + currentSpeed * dt) % 60;
+            score += (currentSpeed * dt) * 0.05;
+
+            const moveX = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+            player.x += moveX * player.speedX * dt;
+            player.tilt += (moveX * 0.14 - player.tilt) * Math.min(1, dt * 12);
+
+            const moveY = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+            player.y += moveY * player.speedY * dt;
+
+            player.x = Math.max(roadX + 4, Math.min(roadX + roadW - player.w - 4, player.x));
+            player.y = Math.max(34, Math.min(ch - player.h - 24, player.y));
+
+            updateScenery(dt, currentSpeed);
+
+            spawnEnemyTimer -= dt;
+            if (spawnEnemyTimer <= 0) {
+                spawnEnemy();
+                spawnEnemyTimer = Math.max(0.45, 1.25 - level * 0.07) * (0.75 + Math.random() * 0.5);
+            }
+
+            spawnPoliceTimer -= dt;
+            if (spawnPoliceTimer <= 0) {
+                spawnPoliceCar(Math.random() < 0.78);
+                spawnPoliceTimer = Math.max(2.6, 6.2 - wantedLevel * 0.7);
+            }
+
+            spawnItemTimer -= dt;
+            if (spawnItemTimer <= 0) {
+                spawnItem();
+                spawnItemTimer = 1.25 + Math.random() * 1.35;
+            }
+
+            if (policeCars.length > 0) {
+                sirenTimer -= dt;
+                if (sirenTimer <= 0) {
+                    Sound.sirenBlip();
+                    sirenTimer = Math.max(0.18, 0.36 - wantedLevel * 0.03);
+                }
+            }
+
+            const pBox = { x: player.x + 4, y: player.y + 4, w: player.w - 8, h: player.h - 8 };
+
+            // Traffic NPCs
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                const e = enemies[i];
+                e.y += (currentSpeed - e.ownSpeed) * dt;
+                if (e.y > ch + 80) {
+                    enemies.splice(i, 1);
+                    score += 10;
+                    continue;
+                }
+
+                const eBox = { x: e.x + 3, y: e.y + 3, w: e.w - 6, h: e.h - 6 };
+                if (rectsOverlap(pBox, eBox)) {
+                    if (nitroTimer > 0) {
+                        spawnParticles(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24', 18, 220);
+                        Sound.coin();
+                        score += 75;
+                        showToast('SEREMPET BAKPIA! +75');
+                        enemies.splice(i, 1);
+                    } else if (invulnTimer <= 0) {
+                        lives--;
+                        invulnTimer = 1.5;
+                        Sound.crash();
+                        spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#fb7185', 22, 240);
+                        gameWrapper.classList.remove('shake-anim');
+                        void gameWrapper.offsetWidth;
+                        gameWrapper.classList.add('shake-anim');
+                        enemies.splice(i, 1);
+                        if (lives <= 0) { endGame(); return; }
+                        showToast(`AWAS! SISA ${lives} NYAWA`);
+                    }
+                }
+            }
+
+            // Police Patrol Cars
+            for (let i = policeCars.length - 1; i >= 0; i--) {
+                const pc = policeCars[i];
+                pc.strobe += dt * (11 + wantedLevel * 2);
+                pc.steerTimer -= dt;
+                if (pc.steerTimer <= 0) {
+                    const playerLane = Math.min(LANE_COUNT - 1, Math.max(0, Math.floor((player.x + player.w / 2 - roadX) / laneW)));
+                    pc.targetX = roadX + playerLane * laneW + (laneW - pc.w) / 2;
+                    pc.steerTimer = Math.max(0.28, 0.85 - wantedLevel * 0.1);
+                }
+
+                pc.x += (pc.targetX - pc.x) * Math.min(1, dt * (2.6 + wantedLevel * 0.55));
+
+                if (nitroTimer > 0) {
+                    // Saat Bakpia Nitro aktif, polisi tertinggal di belakang
+                    pc.y += (currentSpeed * 0.35) * dt;
+                } else {
+                    const desiredY = player.y + player.h + 18 + i * 74;
+                    const chaseGain = (70 + wantedLevel * 24) * dt;
+                    if (pc.y > desiredY) {
+                        pc.y -= chaseGain * 1.45;
+                    } else {
+                        pc.y += (currentSpeed * 0.12) * dt;
+                    }
+                }
+
+                if (pc.y > ch + 140 || pc.y < -180) {
+                    policeEvaded++;
+                    score += 120;
+                    showToast('POLISI TERKECOH! +120');
+                    policeCars.splice(i, 1);
+                    continue;
+                }
+
+                const pcBox = { x: pc.x + 3, y: pc.y + 3, w: pc.w - 6, h: pc.h - 6 };
+                if (rectsOverlap(pBox, pcBox)) {
+                    if (nitroTimer > 0) {
+                        policeEvaded++;
+                        score += 150;
+                        Sound.coin();
+                        spawnParticles(pc.x + pc.w / 2, pc.y + pc.h / 2, '#60a5fa', 24, 240);
+                        showToast('HANCURKAN BLOKADE! +150');
+                        policeCars.splice(i, 1);
+                    } else if (invulnTimer <= 0) {
+                        lives--;
+                        invulnTimer = 1.6;
+                        pc.y = ch + 110;
+                        Sound.crash();
+                        spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 24, 250);
+                        gameWrapper.classList.remove('shake-anim');
+                        void gameWrapper.offsetWidth;
+                        gameWrapper.classList.add('shake-anim');
+                        if (lives <= 0) { endGame(); return; }
+                        showToast(`DITABRAK PATROLI! SISA ${lives} NYAWA`);
+                    }
+                }
+            }
+
+            // Items
+            for (let i = items.length - 1; i >= 0; i--) {
+                const it = items[i];
+                it.y += currentSpeed * dt;
+                it.pulse += dt * 7;
+                if (it.y > ch + 50) { items.splice(i, 1); continue; }
+
+                const dist = Math.hypot((player.x + player.w / 2) - it.x, (player.y + player.h / 2) - it.y);
+                if (dist < player.w * 0.75 + it.size * 0.5) {
+                    if (it.type === 'coin') {
+                        score += 50;
+                        Sound.coin();
+                        spawnParticles(it.x, it.y, '#fbbf24', 10, 130);
+                        showToast('+50 KOIN EMAS');
+                    } else {
+                        nitroTimer = NITRO_DURATION;
+                        Sound.nitro();
+                        spawnParticles(it.x, it.y, '#fb923c', 16, 180);
+                        showToast('NITRO AKTIF!');
+                    }
+                    items.splice(i, 1);
+                }
+            }
+
+            // Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.x += pt.vx * dt;
+                pt.y += pt.vy * dt;
+                pt.life -= dt;
+                if (pt.life <= 0) particles.splice(i, 1);
+            }
+
+            updateHUD();
+        }
+
+        function drawTuguSilhouette() {
+            const cx = cw / 2;
+            ctx.save();
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+            ctx.beginPath();
+            ctx.moveTo(cx - 14, 58);
+            ctx.lineTo(cx + 14, 58);
+            ctx.lineTo(cx + 7, 26);
+            ctx.lineTo(cx, 8);
+            ctx.lineTo(cx - 7, 26);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawRoad() {
+            ctx.fillStyle = '#241418';
+            ctx.fillRect(0, 0, cw, ch);
+
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.16)';
+            ctx.lineWidth = 1;
+            for (let y = -60 + roadScroll; y < ch + 60; y += 30) {
+                for (let x = 10; x < roadX - 6; x += 18) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, y - 8); ctx.lineTo(x + 7, y); ctx.lineTo(x, y + 8); ctx.lineTo(x - 7, y);
+                    ctx.closePath(); ctx.stroke();
+                }
+                for (let x = roadX + roadW + 12; x < cw - 6; x += 18) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, y - 8); ctx.lineTo(x + 7, y); ctx.lineTo(x, y + 8); ctx.lineTo(x - 7, y);
+                    ctx.closePath(); ctx.stroke();
+                }
+            }
+
+            drawTuguSilhouette();
+
+            ctx.fillStyle = '#1b1824';
+            ctx.fillRect(roadX, 0, roadW, ch);
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(roadX - 3, 0, 3, ch);
+            ctx.fillRect(roadX + roadW, 0, 3, ch);
+
+            ctx.strokeStyle = 'rgba(253, 230, 138, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([24, 36]);
+            ctx.lineDashOffset = -roadScroll;
+            for (let i = 1; i < LANE_COUNT; i++) {
+                const lx = roadX + i * laneW;
+                ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, ch); ctx.stroke();
+            }
+            ctx.setLineDash([]);
+
+            for (const s of sceneries) {
+                const sx = s.side === 'left' ? roadX * 0.45 : roadX + roadW + roadX * 0.55;
+                if (s.type === 'lamp') {
+                    const grad = ctx.createRadialGradient(sx, s.y, 2, sx, s.y, 24);
+                    grad.addColorStop(0, 'rgba(251, 191, 36, 0.45)');
+                    grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath(); ctx.arc(sx, s.y, 24, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#fde047';
+                    ctx.beginPath(); ctx.arc(sx, s.y, 4, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.fillStyle = '#14532d';
+                    ctx.beginPath(); ctx.arc(sx, s.y, s.size * 0.65, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+        }
+
+        function drawCar(x, y, w, h, color, accent, isPlayer = false, tilt = 0) {
+            ctx.save();
+            ctx.translate(x + w / 2, y + h / 2);
+            ctx.rotate(tilt);
+
+            const beamGrad = ctx.createLinearGradient(0, -h / 2, 0, -h / 2 - 42);
+            beamGrad.addColorStop(0, isPlayer ? 'rgba(254, 240, 138, 0.42)' : 'rgba(251, 191, 36, 0.22)');
+            beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = beamGrad;
+            ctx.fillRect(-w * 0.42, -h / 2 - 42, w * 0.84, 42);
+
+            ctx.fillStyle = color;
+            ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 8); ctx.fill();
+
+            ctx.fillStyle = accent;
+            ctx.fillRect(-w * 0.16, -h * 0.35, w * 0.32, h * 0.7);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath(); ctx.roundRect(-w * 0.36, -h * 0.22, w * 0.72, h * 0.42, 4); ctx.fill();
+
+            ctx.fillStyle = '#fb7185';
+            ctx.fillRect(-w * 0.4, h / 2 - 4, w * 0.24, 4);
+            ctx.fillRect(w * 0.16, h / 2 - 4, w * 0.24, 4);
+
+            if (isPlayer && nitroTimer > 0) {
+                ctx.fillStyle = '#fb923c';
+                ctx.beginPath();
+                ctx.moveTo(-w * 0.25, h / 2);
+                ctx.lineTo(0, h / 2 + 22 + Math.random() * 14);
+                ctx.lineTo(w * 0.25, h / 2);
+                ctx.closePath(); ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function drawPoliceCar(pc) {
+            const { x, y, w, h, strobe } = pc;
+            const redActive = Math.sin(strobe) > 0;
+
+            ctx.save();
+            ctx.translate(x + w / 2, y + h / 2);
+
+            // Cahaya strobo menyebar
+            const glowColor = redActive ? 'rgba(239, 68, 68, 0.45)' : 'rgba(59, 130, 246, 0.5)';
+            const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, w * 1.45);
+            grad.addColorStop(0, glowColor);
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.arc(0, 0, w * 1.45, 0, Math.PI * 2); ctx.fill();
+
+            // Bodi putih-hitam khas patroli
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 8); ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-w / 2 + 2, -h * 0.18, w - 4, h * 0.36);
+
+            // Rotator merah-biru
+            ctx.fillStyle = redActive ? '#ef4444' : '#7f1d1d';
+            ctx.fillRect(-w * 0.38, -5, w * 0.36, 10);
+            ctx.fillStyle = !redActive ? '#3b82f6' : '#1e3a8a';
+            ctx.fillRect(w * 0.02, -5, w * 0.36, 10);
+
+            ctx.restore();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, cw, ch);
+            drawRoad();
+
+            for (const it of items) {
+                const scale = 1 + Math.sin(it.pulse) * 0.08;
+                ctx.save();
+                ctx.translate(it.x, it.y);
+                ctx.scale(scale, scale);
+                if (it.type === 'coin') {
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath(); ctx.arc(0, 0, it.size * 0.48, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2; ctx.stroke();
+                } else {
+                    ctx.fillStyle = '#ea580c';
+                    ctx.beginPath(); ctx.arc(0, 0, it.size * 0.52, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Inter';
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText('⚡', 0, 1);
+                }
+                ctx.restore();
+            }
+
+            for (const e of enemies) {
+                drawCar(e.x, e.y, e.w, e.h, e.color, e.accent, false, 0);
+            }
+
+            for (const pc of policeCars) {
+                drawPoliceCar(pc);
+            }
+
+            if (gameState === 'PLAYING' || gameState === 'START') {
+                const blinkSkip = invulnTimer > 0 && Math.floor(invulnTimer * 16) % 2 === 0;
+                if (!blinkSkip) {
+                    drawCar(player.x, player.y, player.w, player.h, '#f59e0b', '#fef3c7', true, player.tilt);
+                }
+            }
+
+            for (const pt of particles) {
+                ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+                ctx.fillStyle = pt.color;
+                ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            if (nitroTimer > 0) {
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+                ctx.lineWidth = 2;
+                for (const l of speedLines) {
+                    ctx.beginPath(); ctx.moveTo(l.x, l.y); ctx.lineTo(l.x, l.y + l.len); ctx.stroke();
+                }
+            }
+        }
+
+        function gameLoop(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
+            lastTime = now;
+            update(dt);
+            draw();
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        resizeCanvas();
+        initScenery();
+        updateHUD();
+        lastTime = performance.now();
+        animationId = requestAnimationFrame(gameLoop);
+    </script>
+</body>
+</html>
